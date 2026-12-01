@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dora Lo | Project Manager — Digital Business Card</title>
+  <meta name="description" content="Digital business card for Dora Lo, Project Manager. Connect via email or explore Edkey, CareerTakes, and QuickTakes." />
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #f4f6fb 0%, #e6ecf8 100%);
+      --card-bg: rgba(255, 255, 255, 0.92);
+      --card-border: rgba(255, 255, 255, 0.8);
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: rgba(37, 99, 235, 0.08);
+      --item-bg: #f8fafc;
+      --item-border: #e2e8f0;
+      --item-hover: #f1f5f9;
+      --shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.12);
+      --badge-bg: #eff6ff;
+      --badge-text: #1d4ed8;
+    }
+
+    [data-theme="dark"] {
+      --bg-gradient: linear-gradient(135deg, #090d16 0%, #111827 100%);
+      --card-bg: rgba(30, 41, 59, 0.88);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent: #3b82f6;
+      --accent-hover: #60a5fa;
+      --accent-soft: rgba(59, 130, 246, 0.15);
+      --item-bg: rgba(15, 23, 42, 0.65);
+      --item-border: rgba(255, 255, 255, 0.08);
+      --item-hover: rgba(30, 41, 59, 0.95);
+      --shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.55);
+      --badge-bg: rgba(59, 130, 246, 0.18);
+      --badge-text: #93c5fd;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg-gradient);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--card-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--card-border);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      padding: 28px 24px 32px;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 110px;
+      background: linear-gradient(120deg, #1e3a8a 0%, #2563eb 55%, #0ea5e9 100%);
+      z-index: 0;
+    }
+
+    .top-bar {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(8px);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      background: rgba(255, 255, 255, 0.28);
+      transform: translateY(-1px);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.95);
+    }
+
+    .profile-section {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .avatar {
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0f172a 0%, #1e40af 100%);
+      color: #ffffff;
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 14px;
+      border: 4px solid var(--card-bg);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.18);
+    }
+
+    .name {
+      font-size: 26px;
+      font-weight: 750;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .role-badge {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    .primary-actions {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .btn-save {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      border-radius: 14px;
+      padding: 14px 20px;
+      font-size: 15px;
+      font-weight: 650;
+      cursor: pointer;
+      box-shadow: 0 8px 18px -4px rgba(37, 99, 235, 0.45);
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-save:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-save:active {
+      transform: scale(0.98);
+    }
+
+    .btn-share {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      background: var(--item-bg);
+      color: var(--text-primary);
+      border: 1px solid var(--item-border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-share:hover {
+      background: var(--item-hover);
+      transform: translateY(-1px);
+    }
+
+    .section-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      padding-left: 4px;
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--item-bg);
+      border: 1px solid var(--item-border);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 22px;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .contact-row:hover {
+      background: var(--item-hover);
+    }
+
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-primary);
+      flex: 1;
+      min-width: 0;
+    }
+
+    .item-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .item-details {
+      min-width: 0;
+    }
+
+    .item-title {
+      font-size: 14.5px;
+      font-weight: 650;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .item-sub {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .copy-btn {
+      background: transparent;
+      border: 1px solid var(--item-border);
+      color: var(--text-secondary);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+      flex-shrink: 0;
+      margin-left: 8px;
+    }
+
+    .copy-btn:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .links-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .link-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-decoration: none;
+      background: var(--item-bg);
+      border: 1px solid var(--item-border);
+      border-radius: 16px;
+      padding: 13px 15px;
+      transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .link-card:hover {
+      background: var(--item-hover);
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .link-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-dot {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      font-weight: 750;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .brand-edkey {
+      background: linear-gradient(135deg, #2563eb, #38bdf8);
+    }
+
+    .brand-ct {
+      background: linear-gradient(135deg, #0d9488, #34d399);
+    }
+
+    .brand-qt {
+      background: linear-gradient(135deg, #7c3aed, #a78bfa);
+    }
+
+    .chevron {
+      color: var(--text-muted);
+      transition: transform 0.15s ease, color 0.15s ease;
+    }
+
+    .link-card:hover .chevron {
+      transform: translateX(3px);
+      color: var(--accent);
+    }
+
+    /* QR Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 26px 24px;
+      width: 100%;
+      max-width: 340px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      animation: popIn 0.2s ease;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.94); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .qr-wrapper {
+      background: #ffffff;
+      padding: 16px;
+      border-radius: 18px;
+      display: inline-block;
+      margin: 16px 0 14px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    }
+
+    .qr-wrapper img {
+      display: block;
+      width: 190px;
+      height: 190px;
+    }
+
+    .modal-close {
+      margin-top: 14px;
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--item-border);
+      background: var(--item-bg);
+      color: var(--text-primary);
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 100;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="top-bar">
+      <button class="icon-btn" id="qrBtn" title="Show QR Code" aria-label="Show QR Code">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7"></rect>
+          <rect x="14" y="3" width="7" height="7"></rect>
+          <rect x="14" y="14" width="7" height="7"></rect>
+          <rect x="3" y="14" width="7" height="7"></rect>
+        </svg>
+      </button>
+      <button class="icon-btn" id="themeBtn" title="Toggle Theme" aria-label="Toggle Theme">
+        <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+    </div>
+
+    <header class="profile-section">
+      <div class="avatar" aria-hidden="true">DL</div>
+      <h1 class="name">Dora Lo</h1>
+      <span class="role-badge">Project Manager</span>
+    </header>
+
+    <div class="primary-actions">
+      <button class="btn-save" id="saveVcardBtn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+          <polyline points="17 21 17 13 7 13 7 21"></polyline>
+          <polyline points="7 3 7 8 15 8"></polyline>
+        </svg>
+        Save Contact
+      </button>
+      <button class="btn-share" id="shareBtn" aria-label="Share Card">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="18" cy="5" r="3"></circle>
+          <circle cx="6" cy="12" r="3"></circle>
+          <circle cx="18" cy="19" r="3"></circle>
+          <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+          <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+        </svg>
+        Share
+      </button>
+    </div>
+
+    <div class="section-label">Direct Contact</div>
+    <div class="contact-row">
+      <a href="mailto:doralo@elm-tree.com" class="contact-link">
+        <div class="item-icon">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+            <polyline points="22,6 12,13 2,6"></polyline>
+          </svg>
+        </div>
+        <div class="item-details">
+          <div class="item-title">doralo@elm-tree.com</div>
+          <div class="item-sub">Email</div>
+        </div>
+      </a>
+      <button class="copy-btn" id="copyEmailBtn" type="button">Copy</button>
+    </div>
+
+    <div class="section-label">Websites & Platforms</div>
+    <div class="links-list">
+      <a href="https://edkey.ai" target="_blank" rel="noopener noreferrer" class="link-card">
+        <div class="link-left">
+          <div class="brand-dot brand-edkey">EK</div>
+          <div class="item-details">
+            <div class="item-title">Edkey</div>
+            <div class="item-sub">edkey.ai</div>
+          </div>
+        </div>
+        <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </a>
+
+      <a href="https://careertakes.ai" target="_blank" rel="noopener noreferrer" class="link-card">
+        <div class="link-left">
+          <div class="brand-dot brand-ct">CT</div>
+          <div class="item-details">
+            <div class="item-title">CareerTakes</div>
+            <div class="item-sub">careertakes.ai</div>
+          </div>
+        </div>
+        <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </a>
+
+      <a href="https://quicktakes.io" target="_blank" rel="noopener noreferrer" class="link-card">
+        <div class="link-left">
+          <div class="brand-dot brand-qt">QT</div>
+          <div class="item-details">
+            <div class="item-title">QuickTakes</div>
+            <div class="item-sub">quicktakes.io</div>
+          </div>
+        </div>
+        <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </a>
+    </div>
+  </main>
+
+  <!-- QR Modal -->
+  <div class="modal-backdrop" id="qrModal" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle">
+    <div class="modal-box">
+      <h2 id="qrModalTitle" style="font-size: 18px; font-weight: 700;">Scan to Connect</h2>
+      <p style="font-size: 13px; color: var(--text-muted); margin-top: 4px;">Point your phone camera at the QR code</p>
+      <div class="qr-wrapper">
+        <img id="qrImage" src="" alt="QR Code for Dora Lo's Digital Card" />
+      </div>
+      <p id="qrUrlLabel" style="font-size: 11.5px; color: var(--text-muted); word-break: break-all;"></p>
+      <button class="modal-close" id="closeModalBtn">Close</button>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const toastEl = document.getElementById("toast");
+    let toastTimer;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2400);
+    }
+
+    // Download vCard (.vcf)
+    document.getElementById("saveVcardBtn").addEventListener("click", () => {
+      const vcard = [
+        "BEGIN:VCARD",
+        "VERSION:3.0",
+        "N:Lo;Dora;;;",
+        "FN:Dora Lo",
+        "TITLE:Project Manager",
+        "EMAIL;TYPE=INTERNET,WORK:doralo@elm-tree.com",
+        "URL;TYPE=Edkey:https://edkey.ai",
+        "URL;TYPE=CareerTakes:https://careertakes.ai",
+        "URL;TYPE=QuickTakes:https://quicktakes.io",
+        "END:VCARD"
+      ].join("\r\n");
+
+      const blob = new Blob([vcard], { type: "text/vcard;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Dora_Lo_Contact.vcf";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("Downloading Dora Lo's contact card...");
+    });
+
+    // Copy Email
+    document.getElementById("copyEmailBtn").addEventListener("click", async () => {
+      const email = "doralo@elm-tree.com";
+      try {
+        await navigator.clipboard.writeText(email);
+        showToast("Email copied to clipboard");
+      } catch {
+        showToast("Email: " + email);
+      }
+    });
+
+    // Theme Toggle
+    const themeBtn = document.getElementById("themeBtn");
+    const themeIcon = document.getElementById("themeIcon");
+    themeBtn.addEventListener("click", () => {
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      if (isDark) {
+        document.documentElement.removeAttribute("data-theme");
+        themeIcon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+      } else {
+        document.documentElement.setAttribute("data-theme", "dark");
+        themeIcon.innerHTML = '<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>';
+      }
+    });
+
+    // QR Code Modal & Share
+    const qrModal = document.getElementById("qrModal");
+    const qrImage = document.getElementById("qrImage");
+    const qrUrlLabel = document.getElementById("qrUrlLabel");
+    const cardUrl = window.location.href.startsWith("http")
+      ? window.location.href
+      : "https://explorer564.github.io/dora-edkey-ecard/";
+
+    function openQrModal() {
+      qrImage.src = "https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=4&data=" + encodeURIComponent(cardUrl);
+      qrUrlLabel.textContent = cardUrl;
+      qrModal.classList.add("open");
+    }
+
+    document.getElementById("qrBtn").addEventListener("click", openQrModal);
+    document.getElementById("closeModalBtn").addEventListener("click", () => qrModal.classList.remove("open"));
+    qrModal.addEventListener("click", (e) => {
+      if (e.target === qrModal) qrModal.classList.remove("open");
+    });
+
+    document.getElementById("shareBtn").addEventListener("click", async () => {
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: "Dora Lo — Project Manager",
+            text: "Connect with Dora Lo",
+            url: cardUrl
+          });
+          return;
+        } catch {}
+      }
+      openQrModal();
+    });
+  </script>
+</body>
+</html>
