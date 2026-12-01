@@ -3,43 +3,58 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dora Lo | Project Manager — Digital Business Card</title>
+  <title>Dora Lo — Project Manager</title>
   <meta name="description" content="Digital business card for Dora Lo, Project Manager. Connect via email or explore Edkey, CareerTakes, and QuickTakes." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-gradient: linear-gradient(135deg, #f4f6fb 0%, #e6ecf8 100%);
-      --card-bg: rgba(255, 255, 255, 0.92);
-      --card-border: rgba(255, 255, 255, 0.8);
-      --text-primary: #0f172a;
-      --text-secondary: #475569;
-      --text-muted: #64748b;
-      --accent: #2563eb;
-      --accent-hover: #1d4ed8;
-      --accent-soft: rgba(37, 99, 235, 0.08);
-      --item-bg: #f8fafc;
-      --item-border: #e2e8f0;
-      --item-hover: #f1f5f9;
-      --shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.12);
-      --badge-bg: #eff6ff;
-      --badge-text: #1d4ed8;
+      --bg-base: #f5f2eb;
+      --bg-mesh-1: rgba(214, 198, 174, 0.55);
+      --bg-mesh-2: rgba(169, 192, 184, 0.45);
+      --bg-mesh-3: rgba(235, 224, 206, 0.75);
+      --card-surface: rgba(255, 253, 249, 0.86);
+      --card-border: rgba(26, 36, 33, 0.09);
+      --card-inner-border: rgba(255, 255, 255, 0.75);
+      --ink-primary: #17211e;
+      --ink-secondary: #4a5753;
+      --ink-muted: #788480;
+      --accent-forest: #1e3f36;
+      --accent-forest-hover: #142c26;
+      --accent-gold: #b08948;
+      --accent-gold-soft: rgba(176, 137, 72, 0.14);
+      --row-bg: rgba(247, 244, 237, 0.72);
+      --row-hover: #ffffff;
+      --row-border: rgba(26, 36, 33, 0.08);
+      --logo-tile-bg: #ffffff;
+      --shadow-ambient: 0 30px 60px -15px rgba(23, 33, 30, 0.14), 0 4px 16px -2px rgba(23, 33, 30, 0.04);
+      --monogram-bg: linear-gradient(145deg, #1e3f36 0%, #10241f 100%);
+      --monogram-ring: #c8a25e;
     }
 
     [data-theme="dark"] {
-      --bg-gradient: linear-gradient(135deg, #090d16 0%, #111827 100%);
-      --card-bg: rgba(30, 41, 59, 0.88);
-      --card-border: rgba(255, 255, 255, 0.08);
-      --text-primary: #f8fafc;
-      --text-secondary: #cbd5e1;
-      --text-muted: #94a3b8;
-      --accent: #3b82f6;
-      --accent-hover: #60a5fa;
-      --accent-soft: rgba(59, 130, 246, 0.15);
-      --item-bg: rgba(15, 23, 42, 0.65);
-      --item-border: rgba(255, 255, 255, 0.08);
-      --item-hover: rgba(30, 41, 59, 0.95);
-      --shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.55);
-      --badge-bg: rgba(59, 130, 246, 0.18);
-      --badge-text: #93c5fd;
+      --bg-base: #0c1210;
+      --bg-mesh-1: rgba(30, 63, 54, 0.48);
+      --bg-mesh-2: rgba(176, 137, 72, 0.16);
+      --bg-mesh-3: rgba(16, 26, 23, 0.85);
+      --card-surface: rgba(20, 29, 26, 0.84);
+      --card-border: rgba(212, 180, 117, 0.16);
+      --card-inner-border: rgba(255, 255, 255, 0.05);
+      --ink-primary: #f4f1ea;
+      --ink-secondary: #c5cdc9;
+      --ink-muted: #84918c;
+      --accent-forest: #d4b475;
+      --accent-forest-hover: #e2c58b;
+      --accent-gold: #d4b475;
+      --accent-gold-soft: rgba(212, 180, 117, 0.14);
+      --row-bg: rgba(28, 40, 36, 0.65);
+      --row-hover: rgba(36, 51, 46, 0.95);
+      --row-border: rgba(212, 180, 117, 0.12);
+      --logo-tile-bg: rgba(255, 255, 255, 0.94);
+      --shadow-ambient: 0 32px 64px -12px rgba(0, 0, 0, 0.68);
+      --monogram-bg: linear-gradient(145deg, #1b3830 0%, #0d1c18 100%);
+      --monogram-ring: #d4b475;
     }
 
     * {
@@ -50,334 +65,458 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg-gradient);
-      color: var(--text-primary);
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(at 12% 14%, var(--bg-mesh-1) 0px, transparent 52%),
+        radial-gradient(at 88% 18%, var(--bg-mesh-2) 0px, transparent 50%),
+        radial-gradient(at 50% 92%, var(--bg-mesh-3) 0px, transparent 58%);
+      color: var(--ink-primary);
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px 16px;
-      transition: background 0.3s ease, color 0.3s ease;
+      padding: 24px 16px;
+      position: relative;
+      overflow-x: hidden;
+      transition: background-color 0.4s ease, color 0.4s ease;
+    }
+
+    /* Subtle paper grain overlay */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+      z-index: 1;
     }
 
     .card {
-      width: 100%;
-      max-width: 420px;
-      background: var(--card-bg);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--card-border);
-      border-radius: 28px;
-      box-shadow: var(--shadow);
-      padding: 28px 24px 32px;
       position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 416px;
+      background: var(--card-surface);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--card-border);
+      box-shadow: var(--shadow-ambient), inset 0 1px 0 0 var(--card-inner-border);
+      border-radius: 30px;
+      padding: 24px 26px 32px;
       overflow: hidden;
-      transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+      animation: cardReveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
-    .card::before {
-      content: "";
+    @keyframes cardReveal {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Artistic architectural line-art header motif */
+    .botanical-backdrop {
       position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 110px;
-      background: linear-gradient(120deg, #1e3a8a 0%, #2563eb 55%, #0ea5e9 100%);
+      top: -18px;
+      right: -24px;
+      width: 230px;
+      height: 230px;
+      pointer-events: none;
+      opacity: 0.16;
+      color: var(--accent-gold);
       z-index: 0;
     }
 
     .top-bar {
       position: relative;
-      z-index: 1;
+      z-index: 2;
       display: flex;
-      justify-content: space-between;
+      justify-content: flex-end;
       align-items: center;
-      margin-bottom: 18px;
+      margin-bottom: 10px;
+    }
+
+    .top-controls {
+      display: flex;
+      gap: 8px;
     }
 
     .icon-btn {
-      width: 38px;
-      height: 38px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      background: rgba(255, 255, 255, 0.16);
-      backdrop-filter: blur(8px);
-      color: #ffffff;
+      border: 1px solid var(--row-border);
+      background: var(--row-bg);
+      color: var(--ink-primary);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: transform 0.15s ease, background 0.2s ease;
+      transition: all 0.2s ease;
     }
 
     .icon-btn:hover {
-      background: rgba(255, 255, 255, 0.28);
+      border-color: var(--accent-gold);
+      color: var(--accent-gold);
       transform: translateY(-1px);
     }
 
     .icon-btn:active {
-      transform: scale(0.95);
+      transform: scale(0.94);
     }
 
-    .profile-section {
+    .profile-header {
       position: relative;
-      z-index: 1;
+      z-index: 2;
       text-align: center;
-      margin-bottom: 24px;
+      padding: 4px 0 22px;
     }
 
-    .avatar {
-      width: 92px;
-      height: 92px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #0f172a 0%, #1e40af 100%);
-      color: #ffffff;
-      font-size: 32px;
-      font-weight: 700;
-      letter-spacing: 1px;
+    .monogram-wrap {
+      position: relative;
+      width: 88px;
+      height: 88px;
+      margin: 0 auto 16px;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin: 0 auto 14px;
-      border: 4px solid var(--card-bg);
-      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.18);
+    }
+
+    .monogram-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 1px solid var(--monogram-ring);
+      opacity: 0.65;
+      transform: scale(1.08);
+    }
+
+    .monogram {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      background: var(--monogram-bg);
+      color: #f4efe6;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 33px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 26px -6px rgba(16, 36, 31, 0.35);
+      border: 1.5px solid rgba(200, 162, 94, 0.45);
     }
 
     .name {
-      font-size: 26px;
-      font-weight: 750;
-      letter-spacing: -0.02em;
-      color: var(--text-primary);
-      margin-bottom: 6px;
-    }
-
-    .role-badge {
-      display: inline-block;
-      padding: 5px 14px;
-      border-radius: 999px;
-      background: var(--badge-bg);
-      color: var(--badge-text);
-      font-size: 13.5px;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 36px;
       font-weight: 600;
-      letter-spacing: 0.01em;
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      color: var(--ink-primary);
+      margin-bottom: 8px;
     }
 
-    .primary-actions {
+    .title-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+    }
+
+    .title-line::before,
+    .title-line::after {
+      content: "";
+      width: 18px;
+      height: 1px;
+      background: var(--accent-gold);
+      opacity: 0.55;
+    }
+
+    .actions-grid {
+      position: relative;
+      z-index: 2;
       display: grid;
       grid-template-columns: 1fr auto;
       gap: 10px;
       margin-bottom: 24px;
     }
 
-    .btn-save {
+    .btn-primary {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 9px;
-      background: var(--accent);
-      color: #ffffff;
+      background: var(--accent-forest);
+      color: #fdfbf7;
       border: none;
       border-radius: 14px;
       padding: 14px 20px;
-      font-size: 15px;
-      font-weight: 650;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
       cursor: pointer;
-      box-shadow: 0 8px 18px -4px rgba(37, 99, 235, 0.45);
-      transition: background 0.2s ease, transform 0.15s ease;
+      box-shadow: 0 10px 22px -6px rgba(30, 63, 54, 0.38);
+      transition: transform 0.18s ease, background 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .btn-save:hover {
-      background: var(--accent-hover);
-      transform: translateY(-1px);
+    [data-theme="dark"] .btn-primary {
+      color: #111b18;
+      box-shadow: 0 10px 22px -6px rgba(212, 180, 117, 0.28);
     }
 
-    .btn-save:active {
+    .btn-primary:hover {
+      background: var(--accent-forest-hover);
+      transform: translateY(-1.5px);
+    }
+
+    .btn-primary:active {
       transform: scale(0.98);
     }
 
-    .btn-share {
+    .btn-secondary {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 7px;
-      background: var(--item-bg);
-      color: var(--text-primary);
-      border: 1px solid var(--item-border);
+      background: var(--row-bg);
+      color: var(--ink-primary);
+      border: 1px solid var(--row-border);
       border-radius: 14px;
       padding: 14px 16px;
-      font-size: 14.5px;
+      font-family: inherit;
+      font-size: 14px;
       font-weight: 600;
       cursor: pointer;
-      transition: background 0.2s ease, transform 0.15s ease;
+      transition: all 0.18s ease;
     }
 
-    .btn-share:hover {
-      background: var(--item-hover);
-      transform: translateY(-1px);
+    .btn-secondary:hover {
+      background: var(--row-hover);
+      border-color: var(--accent-gold);
+      transform: translateY(-1.5px);
     }
 
-    .section-label {
-      font-size: 11.5px;
+    .divider-label {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 10.5px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--text-muted);
+      letter-spacing: 0.14em;
+      color: var(--ink-muted);
       margin-bottom: 10px;
-      padding-left: 4px;
     }
 
-    .contact-row {
+    .divider-label::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--row-border);
+    }
+
+    .contact-card {
+      position: relative;
+      z-index: 2;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: var(--item-bg);
-      border: 1px solid var(--item-border);
+      background: var(--row-bg);
+      border: 1px solid var(--row-border);
       border-radius: 16px;
       padding: 12px 14px;
       margin-bottom: 22px;
-      transition: background 0.2s ease, border-color 0.2s ease;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.18s ease;
     }
 
-    .contact-row:hover {
-      background: var(--item-hover);
+    .contact-card:hover {
+      background: var(--row-hover);
+      border-color: rgba(176, 137, 72, 0.45);
     }
 
-    .contact-link {
+    .contact-anchor {
       display: flex;
       align-items: center;
       gap: 12px;
       text-decoration: none;
-      color: var(--text-primary);
+      color: var(--ink-primary);
       flex: 1;
       min-width: 0;
     }
 
-    .item-icon {
-      width: 40px;
-      height: 40px;
+    .emblem-box {
+      width: 42px;
+      height: 42px;
       border-radius: 12px;
-      background: var(--accent-soft);
-      color: var(--accent);
+      background: var(--accent-gold-soft);
+      color: var(--accent-gold);
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      border: 1px solid rgba(176, 137, 72, 0.22);
     }
 
-    .item-details {
+    .meta-text {
       min-width: 0;
     }
 
-    .item-title {
-      font-size: 14.5px;
-      font-weight: 650;
-      color: var(--text-primary);
+    .meta-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-primary);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .item-sub {
-      font-size: 12.5px;
-      color: var(--text-muted);
+    .meta-sub {
+      font-size: 12px;
+      color: var(--ink-muted);
       margin-top: 2px;
     }
 
-    .copy-btn {
+    .pill-copy {
       background: transparent;
-      border: 1px solid var(--item-border);
-      color: var(--text-secondary);
-      border-radius: 10px;
-      padding: 7px 10px;
-      font-size: 12px;
+      border: 1px solid var(--row-border);
+      color: var(--ink-secondary);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-family: inherit;
+      font-size: 11.5px;
       font-weight: 600;
+      letter-spacing: 0.03em;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      transition: all 0.15s ease;
+      transition: all 0.18s ease;
       flex-shrink: 0;
       margin-left: 8px;
     }
 
-    .copy-btn:hover {
-      background: var(--accent-soft);
-      color: var(--accent);
-      border-color: var(--accent);
+    .pill-copy:hover {
+      border-color: var(--accent-gold);
+      color: var(--accent-gold);
+      background: var(--accent-gold-soft);
     }
 
-    .links-list {
+    .ventures-stack {
+      position: relative;
+      z-index: 2;
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
 
-    .link-card {
+    .venture-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
       text-decoration: none;
-      background: var(--item-bg);
-      border: 1px solid var(--item-border);
+      background: var(--row-bg);
+      border: 1px solid var(--row-border);
       border-radius: 16px;
-      padding: 13px 15px;
-      transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+      padding: 12px 15px;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .link-card:hover {
-      background: var(--item-hover);
-      border-color: var(--accent);
-      transform: translateY(-1px);
+    .venture-item:hover {
+      background: var(--row-hover);
+      border-color: var(--accent-gold);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px -10px rgba(23, 33, 30, 0.12);
     }
 
-    .link-left {
+    .venture-left {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 13px;
     }
 
-    .brand-dot {
-      width: 40px;
-      height: 40px;
+    .venture-logo-box {
+      width: 42px;
+      height: 42px;
       border-radius: 12px;
-      font-weight: 750;
-      font-size: 14px;
+      background: var(--logo-tile-bg);
+      border: 1px solid rgba(176, 137, 72, 0.25);
+      box-shadow: 0 3px 10px rgba(23, 33, 30, 0.06);
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #ffffff;
+      padding: 6px;
+      overflow: hidden;
       flex-shrink: 0;
+      transition: transform 0.2s ease;
     }
 
-    .brand-edkey {
-      background: linear-gradient(135deg, #2563eb, #38bdf8);
+    .venture-logo-box.ct-dark-tile {
+      background: #1a2130;
+      border-color: rgba(83, 215, 148, 0.3);
+      padding: 7px;
     }
 
-    .brand-ct {
-      background: linear-gradient(135deg, #0d9488, #34d399);
+    .venture-item:hover .venture-logo-box {
+      transform: scale(1.05);
     }
 
-    .brand-qt {
-      background: linear-gradient(135deg, #7c3aed, #a78bfa);
+    .venture-logo-box img,
+    .venture-logo-box svg {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
     }
 
-    .chevron {
-      color: var(--text-muted);
-      transition: transform 0.15s ease, color 0.15s ease;
+    .venture-logo-fallback {
+      display: none;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: #1e3f36;
     }
 
-    .link-card:hover .chevron {
-      transform: translateX(3px);
-      color: var(--accent);
+    .arrow-icon {
+      color: var(--ink-muted);
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+
+    .venture-item:hover .arrow-icon {
+      transform: translate(2px, -2px);
+      color: var(--accent-gold);
+    }
+
+    .card-footer {
+      position: relative;
+      z-index: 2;
+      margin-top: 24px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      opacity: 0.9;
     }
 
     /* QR Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.65);
-      backdrop-filter: blur(6px);
+      background: rgba(12, 18, 16, 0.68);
+      backdrop-filter: blur(8px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -390,15 +529,15 @@
     }
 
     .modal-box {
-      background: var(--card-bg);
+      background: var(--card-surface);
       border: 1px solid var(--card-border);
-      border-radius: 24px;
-      padding: 26px 24px;
+      border-radius: 26px;
+      padding: 28px 24px;
       width: 100%;
-      max-width: 340px;
+      max-width: 336px;
       text-align: center;
-      box-shadow: var(--shadow);
-      animation: popIn 0.2s ease;
+      box-shadow: var(--shadow-ambient);
+      animation: popIn 0.22s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     @keyframes popIn {
@@ -406,51 +545,66 @@
       to { opacity: 1; transform: scale(1); }
     }
 
-    .qr-wrapper {
+    .modal-heading {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 25px;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .qr-frame {
       background: #ffffff;
       padding: 16px;
       border-radius: 18px;
       display: inline-block;
       margin: 16px 0 14px;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+      border: 1px solid rgba(176, 137, 72, 0.35);
+      box-shadow: 0 10px 25px -8px rgba(0, 0, 0, 0.14);
     }
 
-    .qr-wrapper img {
+    .qr-frame img {
       display: block;
-      width: 190px;
-      height: 190px;
+      width: 186px;
+      height: 186px;
     }
 
     .modal-close {
-      margin-top: 14px;
+      margin-top: 16px;
       width: 100%;
       padding: 12px;
       border-radius: 12px;
-      border: 1px solid var(--item-border);
-      background: var(--item-bg);
-      color: var(--text-primary);
+      border: 1px solid var(--row-border);
+      background: var(--row-bg);
+      color: var(--ink-primary);
+      font-family: inherit;
       font-weight: 600;
-      font-size: 14px;
+      font-size: 13.5px;
       cursor: pointer;
+      transition: border-color 0.2s ease;
+    }
+
+    .modal-close:hover {
+      border-color: var(--accent-gold);
     }
 
     /* Toast */
     .toast {
       position: fixed;
-      bottom: 24px;
+      bottom: 26px;
       left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      background: #0f172a;
-      color: #ffffff;
-      padding: 10px 18px;
+      transform: translateX(-50%) translateY(18px);
+      background: #17211e;
+      color: #f4f1ea;
+      border: 1px solid rgba(200, 162, 94, 0.35);
+      padding: 10px 20px;
       border-radius: 999px;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 500;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.25s ease, transform 0.25s ease;
       z-index: 100;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
     }
 
     .toast.show {
@@ -461,118 +615,156 @@
 </head>
 <body>
   <main class="card">
+    <!-- Decorative Botanical & Geometric Line Art -->
+    <svg class="botanical-backdrop" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <circle cx="165" cy="75" r="88" stroke="currentColor" stroke-width="0.9" stroke-dasharray="3 4"/>
+      <circle cx="165" cy="75" r="62" stroke="currentColor" stroke-width="0.8"/>
+      <path d="M120 195C132 145 162 98 215 52" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+      <path d="M150 132C136 122 128 106 132 90C146 96 154 112 150 132Z" stroke="currentColor" stroke-width="1"/>
+      <path d="M174 102C188 108 202 104 212 92C198 84 184 88 174 102Z" stroke="currentColor" stroke-width="1"/>
+      <path d="M136 162C120 154 110 138 112 122C126 128 136 144 136 162Z" stroke="currentColor" stroke-width="1"/>
+    </svg>
+
     <div class="top-bar">
-      <button class="icon-btn" id="qrBtn" title="Show QR Code" aria-label="Show QR Code">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="3" width="7" height="7"></rect>
-          <rect x="14" y="3" width="7" height="7"></rect>
-          <rect x="14" y="14" width="7" height="7"></rect>
-          <rect x="3" y="14" width="7" height="7"></rect>
-        </svg>
-      </button>
-      <button class="icon-btn" id="themeBtn" title="Toggle Theme" aria-label="Toggle Theme">
-        <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-        </svg>
-      </button>
+      <div class="top-controls">
+        <button class="icon-btn" id="qrBtn" title="Show QR Code" aria-label="Show QR Code">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+          </svg>
+        </button>
+        <button class="icon-btn" id="themeBtn" title="Toggle Appearance" aria-label="Toggle Appearance">
+          <svg id="themeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
     </div>
 
-    <header class="profile-section">
-      <div class="avatar" aria-hidden="true">DL</div>
+    <header class="profile-header">
+      <div class="monogram-wrap">
+        <div class="monogram-ring" aria-hidden="true"></div>
+        <div class="monogram" aria-hidden="true">DL</div>
+      </div>
       <h1 class="name">Dora Lo</h1>
-      <span class="role-badge">Project Manager</span>
+      <div class="title-line">Project Manager</div>
     </header>
 
-    <div class="primary-actions">
-      <button class="btn-save" id="saveVcardBtn">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
-          <polyline points="17 21 17 13 7 13 7 21"></polyline>
-          <polyline points="7 3 7 8 15 8"></polyline>
+    <div class="actions-grid">
+      <button class="btn-primary" id="saveVcardBtn">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+          <circle cx="9" cy="7" r="4"></circle>
+          <line x1="19" y1="8" x2="19" y2="14"></line>
+          <line x1="22" y1="11" x2="16" y2="11"></line>
         </svg>
-        Save Contact
+        Save to Contacts
       </button>
-      <button class="btn-share" id="shareBtn" aria-label="Share Card">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="18" cy="5" r="3"></circle>
-          <circle cx="6" cy="12" r="3"></circle>
-          <circle cx="18" cy="19" r="3"></circle>
-          <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
-          <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+      <button class="btn-secondary" id="shareBtn" aria-label="Share Card">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
+          <polyline points="16 6 12 2 8 6"></polyline>
+          <line x1="12" y1="2" x2="12" y2="15"></line>
         </svg>
         Share
       </button>
     </div>
 
-    <div class="section-label">Direct Contact</div>
-    <div class="contact-row">
-      <a href="mailto:doralo@elm-tree.com" class="contact-link">
-        <div class="item-icon">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-            <polyline points="22,6 12,13 2,6"></polyline>
+    <div class="divider-label">Correspondence</div>
+    <div class="contact-card">
+      <a href="mailto:doralo@elm-tree.com" class="contact-anchor">
+        <div class="emblem-box">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="16" rx="3"></rect>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
           </svg>
         </div>
-        <div class="item-details">
-          <div class="item-title">doralo@elm-tree.com</div>
-          <div class="item-sub">Email</div>
+        <div class="meta-text">
+          <div class="meta-title">doralo@elm-tree.com</div>
+          <div class="meta-sub">Direct Email</div>
         </div>
       </a>
-      <button class="copy-btn" id="copyEmailBtn" type="button">Copy</button>
+      <button class="pill-copy" id="copyEmailBtn" type="button">Copy</button>
     </div>
 
-    <div class="section-label">Websites & Platforms</div>
-    <div class="links-list">
-      <a href="https://edkey.ai" target="_blank" rel="noopener noreferrer" class="link-card">
-        <div class="link-left">
-          <div class="brand-dot brand-edkey">EK</div>
-          <div class="item-details">
-            <div class="item-title">Edkey</div>
-            <div class="item-sub">edkey.ai</div>
+    <div class="divider-label">Ecosystem &amp; Ventures</div>
+    <div class="ventures-stack">
+      <a href="https://edkey.ai" target="_blank" rel="noopener noreferrer" class="venture-item">
+        <div class="venture-left">
+          <div class="venture-logo-box">
+            <img
+              src="https://www.google.com/s2/favicons?domain=edkey.ai&sz=128"
+              alt="Edkey Logo"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+            />
+            <span class="venture-logo-fallback">Ek</span>
+          </div>
+          <div class="meta-text">
+            <div class="meta-title">Edkey</div>
+            <div class="meta-sub">edkey.ai</div>
           </div>
         </div>
-        <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="9 18 15 12 9 6"></polyline>
+        <svg class="arrow-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="7" y1="17" x2="17" y2="7"></line>
+          <polyline points="7 7 17 7 17 17"></polyline>
         </svg>
       </a>
 
-      <a href="https://careertakes.ai" target="_blank" rel="noopener noreferrer" class="link-card">
-        <div class="link-left">
-          <div class="brand-dot brand-ct">CT</div>
-          <div class="item-details">
-            <div class="item-title">CareerTakes</div>
-            <div class="item-sub">careertakes.ai</div>
+      <a href="https://careertakes.ai" target="_blank" rel="noopener noreferrer" class="venture-item">
+        <div class="venture-left">
+          <div class="venture-logo-box ct-dark-tile" aria-label="CareerTakes Logo">
+            <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="CareerTakes Icon">
+              <path d="M40 0H100V60H79V21H40V0Z" fill="#53D794"/>
+              <path d="M0 39H60V100H39V60H0V39Z" fill="#53D794"/>
+            </svg>
+          </div>
+          <div class="meta-text">
+            <div class="meta-title">CareerTakes</div>
+            <div class="meta-sub">careertakes.ai</div>
           </div>
         </div>
-        <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="9 18 15 12 9 6"></polyline>
+        <svg class="arrow-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="7" y1="17" x2="17" y2="7"></line>
+          <polyline points="7 7 17 7 17 17"></polyline>
         </svg>
       </a>
 
-      <a href="https://quicktakes.io" target="_blank" rel="noopener noreferrer" class="link-card">
-        <div class="link-left">
-          <div class="brand-dot brand-qt">QT</div>
-          <div class="item-details">
-            <div class="item-title">QuickTakes</div>
-            <div class="item-sub">quicktakes.io</div>
+      <a href="https://quicktakes.io" target="_blank" rel="noopener noreferrer" class="venture-item">
+        <div class="venture-left">
+          <div class="venture-logo-box">
+            <img
+              src="https://www.google.com/s2/favicons?domain=quicktakes.io&sz=128"
+              alt="QuickTakes Logo"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+            />
+            <span class="venture-logo-fallback">Qt</span>
+          </div>
+          <div class="meta-text">
+            <div class="meta-title">QuickTakes</div>
+            <div class="meta-sub">quicktakes.io</div>
           </div>
         </div>
-        <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="9 18 15 12 9 6"></polyline>
+        <svg class="arrow-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="7" y1="17" x2="17" y2="7"></line>
+          <polyline points="7 7 17 7 17 17"></polyline>
         </svg>
       </a>
     </div>
+
+    <footer class="card-footer">Vision. Execution. Impact.</footer>
   </main>
 
-  <!-- QR Modal -->
+  <!-- QR Code Modal -->
   <div class="modal-backdrop" id="qrModal" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle">
     <div class="modal-box">
-      <h2 id="qrModalTitle" style="font-size: 18px; font-weight: 700;">Scan to Connect</h2>
-      <p style="font-size: 13px; color: var(--text-muted); margin-top: 4px;">Point your phone camera at the QR code</p>
-      <div class="qr-wrapper">
+      <h2 id="qrModalTitle" class="modal-heading">Connect with Dora Lo</h2>
+      <p style="font-size: 12.5px; color: var(--ink-muted); margin-top: 4px;">Scan with your camera to open card</p>
+      <div class="qr-frame">
         <img id="qrImage" src="" alt="QR Code for Dora Lo's Digital Card" />
       </div>
-      <p id="qrUrlLabel" style="font-size: 11.5px; color: var(--text-muted); word-break: break-all;"></p>
+      <p id="qrUrlLabel" style="font-size: 11px; color: var(--ink-muted); word-break: break-all;"></p>
       <button class="modal-close" id="closeModalBtn">Close</button>
     </div>
   </div>
@@ -590,7 +782,7 @@
       toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2400);
     }
 
-    // Download vCard (.vcf)
+    // Generate & Download vCard (.vcf)
     document.getElementById("saveVcardBtn").addEventListener("click", () => {
       const vcard = [
         "BEGIN:VCARD",
@@ -609,12 +801,12 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "Dora_Lo_Contact.vcf";
+      a.download = "Dora_Lo.vcf";
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      showToast("Downloading Dora Lo's contact card...");
+      showToast("Saving Dora Lo's contact card...");
     });
 
     // Copy Email
@@ -622,7 +814,7 @@
       const email = "doralo@elm-tree.com";
       try {
         await navigator.clipboard.writeText(email);
-        showToast("Email copied to clipboard");
+        showToast("Copied doralo@elm-tree.com");
       } catch {
         showToast("Email: " + email);
       }
@@ -651,7 +843,7 @@
       : "https://explorer564.github.io/dora-edkey-ecard/";
 
     function openQrModal() {
-      qrImage.src = "https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=4&data=" + encodeURIComponent(cardUrl);
+      qrImage.src = "https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=4&color=17211e&data=" + encodeURIComponent(cardUrl);
       qrUrlLabel.textContent = cardUrl;
       qrModal.classList.add("open");
     }
